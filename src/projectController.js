@@ -14,6 +14,9 @@ const projectController = (() =>{
   }
 
   const createTodoItem = (projectId, title, description, dueDate, priority, notes, checklist) => {
+    if(!projectId || projectId === ''){
+      projectId = projects[0].id;
+    }
     const project = queryProjectById(projectId);
     project.addTodoItem(new TodoItem(title, description, dueDate, priority, notes, checklist));
   }
@@ -37,7 +40,7 @@ const projectController = (() =>{
     return projects.find(project => project.id === projectId);
   }
 
-  return {createProject, queryAllProjects, createTodoItem, queryTodoItemInfo};
+  return {createProject, queryAllProjects, createTodoItem, queryTodoItemInfo, editTodoItem, deleteTodoItem};
 })();
 
 
