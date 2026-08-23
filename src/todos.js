@@ -1,4 +1,4 @@
-class TodoItem {
+export const TodoItem = class {
   constructor(title, description, dueDate, priority, notes, checkList) {
     this.id = crypto.randomUUID();
     this.title = title;
@@ -11,7 +11,7 @@ class TodoItem {
   }
 }
 
-class Project {
+export const Project = class {
   constructor(title, description) {
     this.id = crypto.randomUUID();
     this.title = this.title;
@@ -30,7 +30,8 @@ class Project {
   }
 
   queryTodoItem(id) {
-    return this.todos.find((todoItem => todoItem.id === id));
+    const todoItem = this.todos.find((todoItem => todoItem.id === id));
+    return Object.assign({},todoItem);
   }
 
   editTodoItem(todoItem) {
