@@ -26,12 +26,19 @@
         <textarea id="todoItem-description" name="description"></textarea>
         <label for="todoItem-dueDate">截止日期</label>
         <input type="date" id="todoItem-dueDate" name="dueDate">
-        <label for="todoItem-priority">优先级</label>
-        <input type="number" id="todoItem-priority" name="priority">
+        <h3>优先级</h3>
+        <label for="high">高</label>
+        <input type="radio" id="priority-high" name="priority" value="2">
+        <label for="priority-medium">中</label>
+        <input type="radio" id="priority-medium" name="priority" value="1">
+        <label for="priority-low">低</label>
+        <input type="radio" id="priority-low" name="priority" value="0">
         <label for="todoItem-notes">备注</label>
         <textarea id="todoItem-notes" name="notes"></textarea>
         <label for="todoItem-checklist">检查列表</label>
         <input type="text" id="todoItem-checklist" name="checklist">
+        <button class="cancel" formmethod="dialog">取消</button>
+        <button class="confirm">确认</button>
       </form>
     </dialog>
   </div>

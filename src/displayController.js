@@ -51,7 +51,9 @@ const displayController = (() => {
     projectModal.showModal();  
   } 
 
-  function createTodoItemHandler() {
+  function createTodoItemHandler(e) {
+    const projectdiv = e.target.parentElement;
+    todoItemModal.dataset.projectId = projectdiv.dataset.projectId;
     todoItemModal.showModal();
   }
 
@@ -66,6 +68,19 @@ const displayController = (() => {
     projectModal.close();
   });
 
+  const todoConfirmBtn = document.querySelector('#todoItem-dialog .confirm');
+  todoConfirmBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const todoItemForm = document.querySelector('#todoItem-dialog form');
+    const todoItemTitle = todoItemForm.title.value;
+    const todoItemDescription = todoItemForm.description.value;
+    const todoItemDueDate = todoItemForm.dueDate.value;
+    const todoItemPriority = todoItemForm.priority.value;
+    const todoItemNotes = todoItemForm.notes.value;
+    projectController.createTodoItem(todoItemModal.dataset.projectId, todoItemTitle, todoItemDescription, todoItemDueDate, todoItemPriority, todoItemNotes);
+    displayProjects();
+    todoItemModal.close();
+  });
 
   return {displayProjects};
 })();
