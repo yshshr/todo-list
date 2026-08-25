@@ -26,8 +26,9 @@ const projectController = (() =>{
     return project.queryTodoItem(todoItemId);
   }
 
-  const editTodoItem = (projectId,todoItem) => {
+  const editTodoItem = (projectId,todoItemId,title, description, dueDate, priority, notes, checklist) => {
     const project = queryProjectById(projectId);
+    const todoItem = {id: todoItemId, title, description, dueDate, priority, notes, checklist};
     project.editTodoItem(todoItem);
   }
 

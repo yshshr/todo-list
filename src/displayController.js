@@ -32,8 +32,19 @@ const displayController = (() => {
         li.appendChild(span);
         const detailBtn = document.createElement('button');
         detailBtn.textContent = '详情';
+        detailBtn.value = 'detail';
         detailBtn.addEventListener('click', todoItemDetailHandler);
         li.appendChild(detailBtn);
+        const editBtn = document.createElement('button');
+        editBtn.textContent = '修改';
+        editBtn.value = 'edit';
+        editBtn.addEventListener('click', todoItemDetailHandler);
+        li.appendChild(editBtn);
+        const delBtn = document.createElement('button');
+        delBtn.textContent = '删除';
+        delBtn.value = 'delete';
+        delBtn.addEventListener('click', todoItemDeleteHandler);
+        li.appendChild(delBtn);
         ul.appendChild(li);
       })
       div.appendChild(ul);
@@ -59,6 +70,7 @@ const displayController = (() => {
   function createTodoItemHandler(e) {
     const projectdiv = e.target.parentElement;
     todoItemModal.dataset.projectId = projectdiv.dataset.projectId;
+    todoItemModal.removeAttribute('data-todo-item-id');
     const todoItemForm = todoItemModal.children[0];
     const formElements = todoItemForm.elements;
     switchFormControlsStatus(formElements, false);
@@ -67,7 +79,8 @@ const displayController = (() => {
   }
 
   function todoItemDetailHandler(e) {
-    const todoItem = e.target.parentElement;
+    const btn = e.target;
+    const todoItem = btn.parentElement;
     const todoItemInfo= projectController.queryTodoItemInfo(todoItem.dataset.projectId, todoItem.dataset.todoItemId);
     const todoItemForm = todoItemModal.children[0];
     const formElements = todoItemForm.elements;
@@ -76,8 +89,23 @@ const displayController = (() => {
     formElements['dueDate'].value = todoItemInfo.dueDate;
     formElements['priority'].value = todoItemInfo.priority;
     formElements['notes'].value = todoItemInfo.notes;
-    switchFormControlsStatus(formElements, true);
+    if(btn.value === 'edit') {
+      switchFormControlsStatus(formElements, false);
+      todoItemModal.dataset.todoItemId = todoItem.dataset.todoItemId;
+    } else {
+      switchFormControlsStatus(formElements, true);
+    }
     todoItemModal.showModal();
+  }
+
+  function todoItemDeleteHandler(e) {
+    const todoItem = e.target.parentElement;
+    const h3 = todoItem.children[0];
+    const ifdelete = prompt(`确定要删除${h3.textContent}?`,'删除');
+    if(ifdelete) {
+      projectController.deleteTodoItem(todoItem.dataset.projectId, todoItem.dataset.todoItemId);
+      displayProjects();
+    }
   }
 
   function switchFormControlsStatus(formElements, disabled = true) {
@@ -116,7 +144,13 @@ const displayController = (() => {
     const todoItemDueDate = formelements['dueDate'].value;
     const todoItemPriority = formelements['priority'].value;
     const todoItemNotes = formelements['notes'].value;
-    projectController.createTodoItem(todoItemModal.dataset.projectId, todoItemTitle, todoItemDescription, todoItemDueDate, todoItemPriority, todoItemNotes);
+    const todoItemId = todoItemModal.dataset.todoItemId;
+    if(todoItemId) {
+      projectController.editTodoItem(todoItemModal.dataset.projectId, todoItemId,todoItemTitle, todoItemDescription, todoItemDueDate, todoItemPriority, todoItemNotes);
+    } else {
+      projectController.createTodoItem(todoItemModal.dataset.projectId, todoItemTitle, todoItemDescription, todoItemDueDate, todoItemPriority, todoItemNotes);
+    }
+
     displayProjects();
     todoItemForm.reset();
     todoItemModal.close();
