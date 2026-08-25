@@ -23,12 +23,17 @@ const displayController = (() => {
       project.todos.forEach(todo => {
         const li = document.createElement('li');
         li.dataset.todoItemId = todo.id;
+        li.dataset.projectId = project.id;
         const h3 = document.createElement('h3');
         h3.textContent = todo.title;
         li.appendChild(h3);
         const span = document.createElement('span');
         span.textContent = todo.dueDate;
         li.appendChild(span);
+        const detailBtn = document.createElement('button');
+        detailBtn.textContent = '详情';
+        detailBtn.addEventListener('click', todoItemDetailHandler);
+        li.appendChild(detailBtn);
         ul.appendChild(li);
       })
       div.appendChild(ul);
@@ -54,17 +59,50 @@ const displayController = (() => {
   function createTodoItemHandler(e) {
     const projectdiv = e.target.parentElement;
     todoItemModal.dataset.projectId = projectdiv.dataset.projectId;
+    const todoItemForm = todoItemModal.children[0];
+    const formElements = todoItemForm.elements;
+    switchFormControlsStatus(formElements, false);
+    todoItemForm.reset();
     todoItemModal.showModal();
+  }
+
+  function todoItemDetailHandler(e) {
+    const todoItem = e.target.parentElement;
+    const todoItemInfo= projectController.queryTodoItemInfo(todoItem.dataset.projectId, todoItem.dataset.todoItemId);
+    const todoItemForm = todoItemModal.children[0];
+    const formElements = todoItemForm.elements;
+    formElements['title'].value = todoItemInfo.title;
+    formElements['description'].value = todoItemInfo.description;
+    formElements['dueDate'].value = todoItemInfo.dueDate;
+    formElements['priority'].value = todoItemInfo.priority;
+    formElements['notes'].value = todoItemInfo.notes;
+    switchFormControlsStatus(formElements, true);
+    todoItemModal.showModal();
+  }
+
+  function switchFormControlsStatus(formElements, disabled = true) {
+    for(const element of formElements) {
+      if(element.tagName === 'BUTTON' && element.value === 'cancel'){
+        continue;
+      }
+      if(disabled) {
+        element.setAttribute('disabled', '');
+      } else {
+        element.removeAttribute('disabled');
+      }
+    }
   }
 
   const confirmBtn = document.querySelector('#project-dialog .confirm');
   confirmBtn.addEventListener('click',(e)=>{
     e.preventDefault();
     const projectform = document.querySelector('#project-dialog form');
-    const projectTitle = projectform.title.value;
-    const projectDescription = projectform.description.value;
+    const formelements = projectform.elements;
+    const projectTitle = formelements['title'].value;
+    const projectDescription = formelements['description'].value;
     projectController.createProject(projectTitle, projectDescription);
     displayProjects();
+    projectform.reset();
     projectModal.close();
   });
 
@@ -72,13 +110,15 @@ const displayController = (() => {
   todoConfirmBtn.addEventListener('click', (e) => {
     e.preventDefault();
     const todoItemForm = document.querySelector('#todoItem-dialog form');
-    const todoItemTitle = todoItemForm.title.value;
-    const todoItemDescription = todoItemForm.description.value;
-    const todoItemDueDate = todoItemForm.dueDate.value;
-    const todoItemPriority = todoItemForm.priority.value;
-    const todoItemNotes = todoItemForm.notes.value;
+    const formelements = todoItemForm.elements;
+    const todoItemTitle = formelements['title'].value;
+    const todoItemDescription = formelements['description'].value;
+    const todoItemDueDate = formelements['dueDate'].value;
+    const todoItemPriority = formelements['priority'].value;
+    const todoItemNotes = formelements['notes'].value;
     projectController.createTodoItem(todoItemModal.dataset.projectId, todoItemTitle, todoItemDescription, todoItemDueDate, todoItemPriority, todoItemNotes);
     displayProjects();
+    todoItemForm.reset();
     todoItemModal.close();
   });
 
