@@ -45,6 +45,17 @@ const displayController = (() => {
         delBtn.value = 'delete';
         delBtn.addEventListener('click', todoItemDeleteHandler);
         li.appendChild(delBtn);
+        const completedBtn = document.createElement('button');
+        if(todo.completed) {
+          completedBtn.textContent = '已完成';
+          completedBtn.style.backgroundColor = 'green';
+          completedBtn.setAttribute('disabled', '');
+        } else {
+          completedBtn.textContent= '未完成';
+          completedBtn.style.backgroundColor = 'yellow';
+          completedBtn.addEventListener('click', todoItemCompletedHandler);
+        }
+        li.appendChild(completedBtn);
         ul.appendChild(li);
       })
       div.appendChild(ul);
@@ -106,6 +117,12 @@ const displayController = (() => {
       projectController.deleteTodoItem(todoItem.dataset.projectId, todoItem.dataset.todoItemId);
       displayProjects();
     }
+  }
+
+  function todoItemCompletedHandler(e) {
+    const todoItem = e.target.parentElement;
+    projectController.completeTodoItem(todoItem.dataset.projectId, todoItem.dataset.todoItemId);
+    displayProjects();
   }
 
   function switchFormControlsStatus(formElements, disabled = true) {

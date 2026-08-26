@@ -39,9 +39,16 @@ export const Project = class {
     Object.assign(sourceTodoItem, todoItem);
   }
 
+  completeTodoItem(todoItemId) {
+    const todoItem = this.#todos.find(item => todoItemId === item.id);
+    todoItem.completed = true;
+  }
+
   queryAllTodoItem() {
     return this.#todos.map((todoItem) => {
-      return {id: todoItem.id, title: todoItem.title, dueDate: todoItem.dueDate }
+      return {id: todoItem.id, title: todoItem.title, dueDate: todoItem.dueDate,
+      priority: todoItem.priority,
+      completed: todoItem.completed}
     })
   }
 }
