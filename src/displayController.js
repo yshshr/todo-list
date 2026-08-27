@@ -92,6 +92,7 @@ const displayController = (() => {
   function todoItemDetailHandler(e) {
     const btn = e.target;
     const todoItem = btn.parentElement;
+    todoItemModal.dataset.projectId = todoItem.dataset.projectId;
     const todoItemInfo= projectController.queryTodoItemInfo(todoItem.dataset.projectId, todoItem.dataset.todoItemId);
     const todoItemForm = todoItemModal.children[0];
     const formElements = todoItemForm.elements;

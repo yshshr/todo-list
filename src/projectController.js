@@ -3,9 +3,45 @@ import { parseISO, format, compareDesc } from "date-fns";
 
 const projectController = (() =>{
   const projects = [];
+  let storage = window.localStorage;
+
+  function setStorage() {
+    const projectsObj = projects.map(project => {
+      return Object.assign(project, {todos: project.getTodos()});
+    });
+    storage.setItem('projects', JSON.stringify(projectsObj));
+  }
+
+  const loadStorage = () => {
+    const projectsStorage = storage.getItem('projects');
+
+    if(projectsStorage) {
+      const projectsArr = JSON.parse(projectsStorage, (key, value) => {
+        if(key === 'dueDate' && value) {
+          return new Date(value);
+        }
+        return value;
+      });
+      for (const projectObj of projectsArr) {
+        const project = new Project();
+        Object.assign(project, projectObj);
+        delete project.todos;
+        if(projectObj.todos) {
+          for (const todoItem of projectObj.todos) {
+            project.addTodoItem(Object.assign(new TodoItem(), todoItem));
+          }
+        }
+        projects.push(project);
+      }
+    } else {
+      createProject('默认','默认项目，您可以自己重新创建新的项目');
+    }
+
+  }
 
   const createProject = (title, description)=> {
     projects.push(new Project(title, description));
+    setStorage();
   }
 
   const queryAllProjects = () => {
@@ -51,6 +87,7 @@ const projectController = (() =>{
       dueDate = parseISO(dueDate);
     }
     project.addTodoItem(new TodoItem(title, description, dueDate, priority, notes, checklist));
+    setStorage();
   }
 
   const queryTodoItemInfo = (projectId, todoItemId) => {
@@ -66,27 +103,31 @@ const projectController = (() =>{
     const project = queryProjectById(projectId);
     const todoItem = {id: todoItemId, title, description, dueDate, priority, notes, checklist};
     project.editTodoItem(todoItem);
+    setStorage();
   }
 
   const deleteTodoItem = (projectId, todoItemId) => {
     const project = queryProjectById(projectId);
     project.deleteTodoItem(todoItemId);
+    setStorage();
   }
 
   const completeTodoItem = (projectId, todoItemId) => {
     const project = queryProjectById(projectId);
     project.completeTodoItem(todoItemId);
+    setStorage();
   }
 
   function queryProjectById(projectId) {
     return projects.find(project => project.id === projectId);
   }
 
-  return {createProject, queryAllProjects, createTodoItem, queryTodoItemInfo, editTodoItem, deleteTodoItem, completeTodoItem};
+  return {createProject, queryAllProjects, createTodoItem, queryTodoItemInfo, editTodoItem, deleteTodoItem, completeTodoItem, loadStorage};
 })();
 
 
-projectController.createProject('默认','默认项目，您可以自己重新创建新的项目');
+projectController.loadStorage();
+
 
 export default projectController;
 

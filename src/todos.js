@@ -51,4 +51,8 @@ export const Project = class {
       completed: todoItem.completed}
     })
   }
+
+  getTodos() {
+    return this.#todos;
+  }
 }
