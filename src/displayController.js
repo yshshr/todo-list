@@ -26,6 +26,7 @@ const displayController = (() => {
         li.dataset.projectId = project.id;
         const h3 = document.createElement('h3');
         h3.textContent = todo.title;
+        h3.style.backgroundColor = 'red';
         li.appendChild(h3);
         const span = document.createElement('span');
         span.textContent = todo.dueDate;
@@ -63,6 +64,7 @@ const displayController = (() => {
       createTodoItemBtn.textContent = '创建待做事项';
       createTodoItemBtn.addEventListener('click', createTodoItemHandler);
       div.appendChild(createTodoItemBtn);
+      div.classList.add('projectCard');
       projectsdiv.appendChild(div);
     })
   }

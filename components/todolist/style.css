@@ -1,0 +1,67 @@
+body {
+  margin: 0;
+}
+
+h1 {
+  margin: 20px;
+}
+
+#container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0 20px;
+  box-sizing: border-box;
+  background: url(./todo-background.jpg) 0 0 / cover;
+}
+
+#container > button {
+  margin-top: 20px;
+  align-self: center;
+}
+
+#container > h1 {
+  text-align: center;
+}
+
+#projects {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.projectCard {
+  background-color: grey;
+  border: red 1px solid;
+  padding: 0 16px;
+  display: grid;
+  grid-template-rows: 60px auto auto 60px;
+  border-radius: 12px;
+  
+}
+
+.projectCard > ul {
+  list-style: none;
+  padding-left: 5px;
+  margin: 0;
+}
+
+.projectCard > ul > li {
+
+}
+
+.projectCard > h2,
+.projectCard > button {
+  place-self: center;
+}
+
+button {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
