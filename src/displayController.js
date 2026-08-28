@@ -26,7 +26,7 @@ const displayController = (() => {
         li.dataset.projectId = project.id;
         const h3 = document.createElement('h3');
         h3.textContent = todo.title;
-        h3.style.backgroundColor = 'red';
+        h3.style.backgroundColor = todo.priorityColor;
         li.appendChild(h3);
         const span = document.createElement('span');
         span.textContent = todo.dueDate;
@@ -57,6 +57,7 @@ const displayController = (() => {
           completedBtn.addEventListener('click', todoItemCompletedHandler);
         }
         li.appendChild(completedBtn);
+        li.classList.add('todoItem');
         ul.appendChild(li);
       })
       div.appendChild(ul);

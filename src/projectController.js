@@ -4,6 +4,11 @@ import { parseISO, format, compareDesc } from "date-fns";
 const projectController = (() =>{
   const projects = [];
   let storage = window.localStorage;
+  const priorityColor =  {
+    0: 'red',
+    1: 'yellow',
+    2: 'blue'  
+  }
 
   function setStorage() {
     const projectsObj = projects.map(project => {
@@ -51,6 +56,9 @@ const projectController = (() =>{
       for (const todoItem of allTodoItem) {
         if(todoItem.dueDate) {
           todoItem.dueDate = format(todoItem.dueDate, 'yyyy/MM/dd HH:mm');
+        }
+        if(todoItem.priority) {
+          todoItem.priorityColor = priorityColor[todoItem.priority];
         }
       }
       return {id: project.id, title: project.title, description: project.description, todos: allTodoItem}       

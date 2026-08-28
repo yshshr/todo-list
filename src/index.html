@@ -11,12 +11,18 @@
     <div id="projects"></div>
     <dialog id="project-dialog">
       <form>
-        <label for="project-title">标题</label>
-        <input type="text" id="project-title" name="title">
-        <label for="project-description">描述</label>
-        <textarea id="project-description" name="description"></textarea>
-        <button class="cancel" formmethod="dialog">取消</button>
-        <button class="confirm">确认</button>
+        <div>
+          <label for="project-title">标题</label>
+          <input type="text" id="project-title" name="title">
+        </div>
+        <div>
+          <label for="project-description">描述</label>
+          <textarea id="project-description" name="description"></textarea>
+        </div>
+        <div>
+          <button class="cancel" formmethod="dialog">取消</button>
+          <button class="confirm">确认</button>
+        </div>
       </form>
     </dialog>
     <dialog id="todoItem-dialog">
